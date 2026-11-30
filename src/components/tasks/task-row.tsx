@@ -20,6 +20,7 @@ import { describeRecurrence } from "@/lib/recurrence";
 import type { Task } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { useAppStore, type ListId } from "@/store/app-store";
+import { useDisplayStore } from "@/store/display-store";
 import { useUIStore } from "@/store/ui-store";
 import { INDENT } from "../dnd/tree-dnd";
 import {
@@ -111,8 +112,11 @@ export function TaskRow({
 }
 
 function TaskBadges({ task, listId, carriedFrom }: { task: Task; listId: ListId; carriedFrom?: ISODate | null }) {
+  // Frequency and note marker are optional (Paramètres → Affichage); carry-over and
+  // planned date stay visible because they say where the task stands.
+  const showDetails = useDisplayStore((s) => s.showTaskDetails);
   const items: React.ReactNode[] = [];
-  if (task.recurrence) {
+  if (showDetails && task.recurrence) {
     items.push(
       <span key="r" className="inline-flex items-center gap-1">
         <Repeat className="size-3" />
@@ -136,7 +140,7 @@ function TaskBadges({ task, listId, carriedFrom }: { task: Task; listId: ListId;
       </span>,
     );
   }
-  if (task.notes) {
+  if (showDetails && task.notes) {
     items.push(
       <span key="n" className="inline-flex items-center gap-1">
         <NotebookText className="size-3" />

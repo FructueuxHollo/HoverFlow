@@ -7,6 +7,7 @@ import { OBSERVATION_DAYS } from "@/lib/load";
 import { useMounted } from "@/lib/use-mounted";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useAppStore } from "@/store/app-store";
+import { useDisplayStore } from "@/store/display-store";
 import { useFirstName } from "@/store/use-greeting";
 import { ColorPicker } from "../tasks/category-row";
 import { Button } from "../ui/button";
@@ -21,6 +22,8 @@ export function SettingsPage() {
   const account = useAppStore((s) => s.account);
   const { theme, setTheme } = useTheme();
   const mounted = useMounted();
+  const showTaskDetails = useDisplayStore((s) => s.showTaskDetails);
+  const setShowTaskDetails = useDisplayStore((s) => s.setShowTaskDetails);
 
   return (
     <main className="scroll-thin flex-1 overflow-y-auto">
@@ -78,7 +81,21 @@ export function SettingsPage() {
           </Row>
         </Section>
 
-        <Section title="Apparence">
+        <Section title="Affichage">
+          <Row
+            title="Détails sous les tâches"
+            description="Affiche la fréquence de répétition et l'indicateur de note sous chaque tâche. Réglage propre à cet appareil."
+          >
+            <Switch
+              checked={showTaskDetails}
+              onCheckedChange={setShowTaskDetails}
+              aria-label="Détails sous les tâches"
+            />
+          </Row>
+          <Row
+            title="Panneaux latéraux"
+            description="Replie le menu avec [ et masque le chantier avec ], ou via les boutons en haut de chaque panneau."
+          />
           <div className="p-4">
             <Segmented
               value={mounted ? (theme ?? "system") : "system"}

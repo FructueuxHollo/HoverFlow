@@ -10,12 +10,17 @@ import { todayISO } from "@/lib/dates";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { useAppStore } from "@/store/app-store";
+import { useDisplayStore } from "@/store/display-store";
 import { Button } from "../ui/button";
 
 /** Picks the data source, loads the user's data and keeps it in sync. */
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const status = useAppStore((s) => s.status);
   const error = useAppStore((s) => s.error);
+
+  React.useEffect(() => {
+    void useDisplayStore.persist.rehydrate();
+  }, []);
 
   React.useEffect(() => {
     let cancelled = false;

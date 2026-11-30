@@ -1,6 +1,7 @@
 "use client";
 
 import { useAppStore } from "@/store/app-store";
+import { useDisplayStore } from "@/store/display-store";
 import { DayView } from "../day/day-view";
 import { TreeDndProvider, type FlatNode, type TreeDrop } from "../dnd/tree-dnd";
 import { ChantierPanel } from "./chantier-panel";
@@ -42,6 +43,7 @@ export function TodayBoard() {
   const day = useDayModel(selectedDate);
   const backlog = useBacklogModel();
   const onDrop = useDropHandler();
+  const chantierHidden = useDisplayStore((s) => s.chantierHidden);
   const models = { day, backlog };
 
   return (
@@ -54,9 +56,11 @@ export function TodayBoard() {
         <main className="scroll-thin min-w-0 flex-1 overflow-y-auto">
           <DayView model={day} date={selectedDate} />
         </main>
-        <aside className="hidden w-[340px] shrink-0 border-l border-border bg-surface/60 lg:block xl:w-[380px]">
-          <ChantierPanel model={backlog} variant="sidebar" />
-        </aside>
+        {chantierHidden ? null : (
+          <aside className="hidden w-[340px] shrink-0 border-l border-border bg-surface/60 lg:block xl:w-[380px]">
+            <ChantierPanel model={backlog} variant="sidebar" />
+          </aside>
+        )}
       </div>
     </TreeDndProvider>
   );

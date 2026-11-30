@@ -1,10 +1,11 @@
 "use client";
 
-import { CalendarDays, ChevronLeft, ChevronRight, PartyPopper, Sunrise } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, PanelRightOpen, PartyPopper, Sunrise } from "lucide-react";
 import * as React from "react";
 import { addDaysISO, capitalize, formatDay, relativeDayLabel, type ISODate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { useAppStore } from "@/store/app-store";
+import { useDisplayStore } from "@/store/display-store";
 import { useGreeting } from "@/store/use-greeting";
 import { useUIStore } from "@/store/ui-store";
 import { ListNode } from "../board/list-rows";
@@ -116,6 +117,7 @@ function DayNavigator({ date }: { date: ISODate }) {
   const today = useAppStore((s) => s.today);
   const setSelectedDate = useAppStore((s) => s.setSelectedDate);
   const pickerRef = React.useRef<HTMLInputElement>(null);
+  const chantierHidden = useDisplayStore((s) => s.chantierHidden);
 
   return (
     <div className="flex shrink-0 items-center gap-1">
@@ -164,6 +166,19 @@ function DayNavigator({ date }: { date: ISODate }) {
           <ChevronRight />
         </Button>
       </Tooltip>
+      {chantierHidden ? (
+        <Tooltip label="Afficher le chantier  ]">
+          <Button
+            size="icon"
+            variant="ghost"
+            className="ml-1 hidden lg:inline-flex"
+            onClick={() => useDisplayStore.getState().toggleChantier()}
+            aria-label="Afficher le chantier"
+          >
+            <PanelRightOpen />
+          </Button>
+        </Tooltip>
+      ) : null}
     </div>
   );
 }

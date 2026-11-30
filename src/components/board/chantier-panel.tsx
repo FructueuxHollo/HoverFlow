@@ -1,11 +1,14 @@
 "use client";
 
-import { Construction, Hammer } from "lucide-react";
+import { Construction, Hammer, PanelRightClose } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAppStore } from "@/store/app-store";
+import { useDisplayStore } from "@/store/display-store";
 import { useUIStore } from "@/store/ui-store";
 import { SortableTreeList } from "../dnd/tree-dnd";
 import { QuickAdd } from "../tasks/quick-add";
+import { Button } from "../ui/button";
+import { Tooltip } from "../ui/menu";
 import { ListNode } from "./list-rows";
 import type { ListModel } from "./models";
 
@@ -38,6 +41,18 @@ export function ChantierPanel({ model, variant }: { model: ListModel; variant: "
             {variant === "sidebar" ? " · glisse-les dans ta journée" : ""}
           </p>
         </div>
+        {variant === "sidebar" ? (
+          <Tooltip label="Masquer le chantier  ]">
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              onClick={() => useDisplayStore.getState().toggleChantier()}
+              aria-label="Masquer le chantier"
+            >
+              <PanelRightClose />
+            </Button>
+          </Tooltip>
+        ) : null}
       </header>
 
       <div className={cn(variant === "sidebar" ? "px-4 pt-4" : "pt-5")}>
