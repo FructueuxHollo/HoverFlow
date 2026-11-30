@@ -5,6 +5,8 @@ Gestionnaire de tâches quotidiennes : tâches récurrentes, « chantier » des 
 ## Fonctionnalités
 
 - **To-do du jour automatique** : les tâches récurrentes du jour, les tâches du chantier planifiées ce jour-là, et les tâches non faites des jours précédents (report automatique).
+- **Journée de 7h à 7h** : une journée commence à 7h (`DAY_START_HOUR` dans `src/lib/dates.ts`). Jusqu'à 6h59, tu es encore sur la veille : sa to-do reste ouverte et rien n'est reporté.
+- **Recherche** (`/` ou `Ctrl+K`) par titre, catégorie ou note ; menu repliable (`[`) et chantier masquable (`]`) ; détails sous les tâches activables dans les paramètres.
 - **Récurrences** : tous les N jours, certains jours de la semaine toutes les N semaines, le X du mois, le Nᵉ (ou dernier) jour de semaine du mois, ou un **schéma personnalisé** (cycle de N jours, par ex. « 2 jours, 1 de repos »). Date de début et de fin, pause.
 - **Chantier** : tâches sans date, avec une date préférentielle optionnelle. Elles arrivent seules dans la to-do à cette date ; on peut aussi les glisser dans la journée plus tôt.
 - **Catégories** : en-tête coloré (couleur attribuée automatiquement, modifiable), tâches indentées dessous ; les tâches sans catégorie sont au même niveau que les catégories. Saisie rapide : `Acheter du pain #Maison`.

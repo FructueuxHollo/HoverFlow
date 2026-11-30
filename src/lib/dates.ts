@@ -13,8 +13,21 @@ export function fromISODate(value: ISODate): Date {
   return new Date(y, m - 1, d);
 }
 
+/**
+ * Hour at which a new day begins. Between midnight and this hour you are still on the
+ * previous day: its to-do stays open and nothing is carried over yet.
+ */
+export const DAY_START_HOUR = 7;
+
+/** The day `now` belongs to, given that days start at DAY_START_HOUR. */
+export function dayOf(now: Date, dayStartHour = DAY_START_HOUR): ISODate {
+  const shifted = new Date(now);
+  shifted.setHours(shifted.getHours() - dayStartHour);
+  return toISODate(shifted);
+}
+
 export function todayISO(): ISODate {
-  return toISODate(new Date());
+  return dayOf(new Date());
 }
 
 export function addDaysISO(value: ISODate, days: number): ISODate {

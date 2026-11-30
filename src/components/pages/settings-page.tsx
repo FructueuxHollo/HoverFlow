@@ -71,7 +71,7 @@ export function SettingsPage() {
           </Row>
           <Row
             title="Récap du matin"
-            description="À la première ouverture de la journée, affiche le bilan de la veille."
+            description="À la première ouverture de la journée (elle commence à 7h), affiche le bilan de la veille."
           >
             <Switch
               checked={settings.dailyRecapEnabled}
