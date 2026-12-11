@@ -65,9 +65,7 @@ export function SettingsPage() {
             description={
               settings.dayStartHour === 0
                 ? "Ta journée va de minuit à minuit."
-                : settings.dayStartHour >= 18
-                  ? `Lève-tôt : dès ${settings.dayStartHour}h, ta to-do passe au lendemain et les tâches non faites y sont reportées.`
-                  : `Couche-tard : jusqu'à ${settings.dayStartHour - 1}h59, tu restes sur la veille ; le report et le récap attendent ${settings.dayStartHour}h.`
+                : `Couche-tard : jusqu'à ${settings.dayStartHour - 1}h59, tu restes sur la veille ; le report et le récap attendent ${settings.dayStartHour}h.`
             }
           >
             <select
