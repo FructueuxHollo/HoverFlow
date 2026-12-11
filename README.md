@@ -5,7 +5,7 @@ Gestionnaire de tâches quotidiennes : tâches récurrentes, « chantier » des 
 ## Fonctionnalités
 
 - **To-do du jour automatique** : les tâches récurrentes du jour, les tâches du chantier planifiées ce jour-là, et les tâches non faites des jours précédents (report automatique).
-- **Début de journée réglable** (Paramètres → Rythme) : de 20h la veille pour les lève-tôt à midi pour les couche-tard (minuit par défaut). Avant cette heure, tu restes sur la veille : sa to-do reste ouverte et rien n'est reporté.
+- **Début de journée réglable** (Paramètres → Rythme) : de 18h (la journée se clôt le soir, pour les lève-tôt) à 8h du jour suivant (pour les couche-tard) (minuit par défaut). Avant cette heure, tu restes sur la veille : sa to-do reste ouverte et rien n'est reporté.
 - **Tâches sans catégorie en haut** : une nouvelle tâche sans catégorie s'affiche au-dessus des catégories, pour ne pas passer inaperçue ; tu peux ensuite la glisser ailleurs.
 - **Recherche** (`/` ou `Ctrl+K`) par titre, catégorie ou note ; menu repliable (`[`) et chantier masquable (`]`) ; détails sous les tâches activables dans les paramètres.
 - **Récurrences** : tous les N jours, certains jours de la semaine toutes les N semaines, le X du mois, le Nᵉ (ou dernier) jour de semaine du mois, ou un **schéma personnalisé** (cycle de N jours, par ex. « 2 jours, 1 de repos »). Date de début et de fin, pause.
@@ -65,6 +65,8 @@ Vercel (ou tout hébergeur Next.js) : importe le dépôt, ajoute les deux variab
 | `npm test`                           | tests unitaires                |
 | `npm run lint` / `npm run typecheck` | ESLint / TypeScript            |
 | `npm run format`                     | Prettier                       |
+
+Pour lancer une migration sans passer par le SQL Editor : ajoute `SUPABASE_ACCESS_TOKEN` (jeton personnel Supabase) dans `.env.local`, puis `node --env-file=.env.local scripts/run-sql.mjs supabase/migrations/<fichier>.sql`.
 
 ## Organisation du code
 

@@ -226,11 +226,12 @@ function Row({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="flex items-center gap-4 p-4">
+    // Wraps the control under the text on narrow screens instead of squeezing the description.
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 p-4">
       {icon ? (
         <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-surface-2 text-muted">{icon}</span>
       ) : null}
-      <div className="min-w-0 flex-1">
+      <div className="min-w-[min(100%,15rem)] flex-1">
         <p className="truncate text-sm font-medium">{title}</p>
         {description ? <p className="mt-0.5 text-[13px] text-muted">{description}</p> : null}
       </div>
