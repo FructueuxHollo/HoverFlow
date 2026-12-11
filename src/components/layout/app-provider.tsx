@@ -51,8 +51,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       unsubscribe = adapter.subscribe(() => useAppStore.getState().reload());
     })();
 
-    // Roll over to the next day at DAY_START_HOUR (7h), including when the tab wakes up.
-    const checkDay = () => useAppStore.getState().setToday(todayISO());
+    // Roll over to the next day at the user's day-start hour, including when the tab wakes up.
+    const checkDay = () => {
+      const { status, settings, setToday } = useAppStore.getState();
+      if (status === "ready") setToday(todayISO(settings.dayStartHour));
+    };
     const timer = setInterval(checkDay, 30_000);
     document.addEventListener("visibilitychange", checkDay);
 

@@ -38,6 +38,8 @@ export function createLocalAdapter(): DataAdapter {
     mode: "local",
     async load() {
       const data = read();
+      // Settings saved before a field existed get its default.
+      data.settings = { ...defaultSettings(), ...data.settings };
       if (!localStorage.getItem(KEY)) write(() => {});
       return data;
     },

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { addDaysISO, type ISODate } from "../dates";
+import { addDaysISO, DEFAULT_DAY_START_HOUR, type ISODate } from "../dates";
 import type { Recurrence } from "../recurrence";
 import type { Category, Completion, DailyStat, Settings, Task } from "../types";
 import { defaultSettings, HISTORY_DAYS, type DataAdapter } from "./adapter";
@@ -70,6 +70,7 @@ export function createSupabaseAdapter(supabase: SupabaseClient): DataAdapter {
         userSettings = {
           suggestionsEnabled: s.suggestions_enabled,
           dailyRecapEnabled: s.daily_recap_enabled,
+          dayStartHour: s.day_start_hour ?? DEFAULT_DAY_START_HOUR,
           createdAt: s.created_at,
         };
       } else {
@@ -137,7 +138,11 @@ export function createSupabaseAdapter(supabase: SupabaseClient): DataAdapter {
       check(
         await supabase
           .from("user_settings")
-          .update({ suggestions_enabled: s.suggestionsEnabled, daily_recap_enabled: s.dailyRecapEnabled })
+          .update({
+            suggestions_enabled: s.suggestionsEnabled,
+            daily_recap_enabled: s.dailyRecapEnabled,
+            day_start_hour: s.dayStartHour,
+          })
           .not("user_id", "is", null),
       );
     },

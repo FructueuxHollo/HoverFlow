@@ -8,7 +8,7 @@ import { completionKey, entriesForDay, sortByOrder, statFor } from "@/lib/day";
 import { todayISO, type ISODate } from "@/lib/dates";
 import { uuid } from "@/lib/ids";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
-import { POSITION_STEP, positionAfterAll, positionBetween } from "@/lib/ordering";
+import { POSITION_STEP, positionAfterAll, positionBeforeAll, positionBetween } from "@/lib/ordering";
 import type { Recurrence } from "@/lib/recurrence";
 import type { Account, Category, Completion, DailyStat, Settings, Snapshot, Task } from "@/lib/types";
 
@@ -162,6 +162,14 @@ export const useAppStore = create<AppState>()((set, get) => {
     return positionAfterAll(scopeItems(parentId).map((i) => i.position));
   }
 
+  /**
+   * Where a task lands by default: at the end of its category, or above everything
+   * when it has none, so an uncategorized task can't hide below long categories.
+   */
+  function defaultPosition(categoryId: string | null): number {
+    return categoryId ? endOfScope(categoryId) : positionBeforeAll(scopeItems(null).map((i) => i.position));
+  }
+
   /** Spreads a scope's positions evenly when two neighbours got too close. */
   function rebalance(parentId: string | null) {
     const items = scopeItems(parentId);
@@ -215,8 +223,10 @@ export const useAppStore = create<AppState>()((set, get) => {
       set({ status: "loading", mode: a.mode, account, today, selectedDate: today, collapsed: readCollapsed() });
       try {
         applySnapshot(await a.load(today));
-        set({ status: "ready", error: null });
-        syncStats([today]);
+        // The day boundary depends on the user's setting, only known once loaded.
+        const day = todayISO(get().settings.dayStartHour);
+        set({ status: "ready", error: null, today: day, selectedDate: day });
+        syncStats([day]);
       } catch (err) {
         console.error(err);
         set({ status: "error", error: err instanceof Error ? err.message : "Erreur inconnue" });
@@ -280,7 +290,7 @@ export const useAppStore = create<AppState>()((set, get) => {
         recurrence: input.recurrence ?? null,
         plannedDate: input.recurrence ? null : (input.plannedDate ?? null),
         completedOn: null,
-        position: endOfScope(categoryId),
+        position: defaultPosition(categoryId),
         pausedAt: null,
         createdAt: timestamp,
         updatedAt: timestamp,
@@ -295,7 +305,7 @@ export const useAppStore = create<AppState>()((set, get) => {
       if (!current) return;
       const next: Task = { ...current, ...patch, updatedAt: now() };
       if (patch.categoryId !== undefined && patch.categoryId !== current.categoryId && patch.position === undefined) {
-        next.position = endOfScope(patch.categoryId);
+        next.position = defaultPosition(patch.categoryId);
       }
       if (next.recurrence) {
         next.plannedDate = null;
@@ -456,6 +466,7 @@ export const useAppStore = create<AppState>()((set, get) => {
       const settings = { ...get().settings, ...patch };
       set({ settings });
       persist((a) => a.saveSettings(settings));
+      if (patch.dayStartHour !== undefined) get().setToday(todayISO(settings.dayStartHour));
     },
 
     async setFirstName(name) {

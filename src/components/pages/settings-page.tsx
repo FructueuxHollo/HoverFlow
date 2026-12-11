@@ -3,6 +3,7 @@
 import { Cloud, HardDrive, LogOut, Monitor, Moon, Plus, Sun, Trash2, UserRound } from "lucide-react";
 import { useTheme } from "next-themes";
 import * as React from "react";
+import { DAY_START_HOURS, dayStartLabel } from "@/lib/dates";
 import { OBSERVATION_DAYS } from "@/lib/load";
 import { useMounted } from "@/lib/use-mounted";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -58,6 +59,32 @@ export function SettingsPage() {
           <FirstNameRow />
         </Section>
 
+        <Section title="Rythme">
+          <Row
+            title="Début de journée"
+            description={
+              settings.dayStartHour === 0
+                ? "Ta journée va de minuit à minuit."
+                : settings.dayStartHour >= 18
+                  ? `Lève-tôt : dès ${settings.dayStartHour}h, ta to-do passe au lendemain et les tâches non faites y sont reportées.`
+                  : `Couche-tard : jusqu'à ${settings.dayStartHour - 1}h59, tu restes sur la veille ; le report et le récap attendent ${settings.dayStartHour}h.`
+            }
+          >
+            <select
+              value={settings.dayStartHour}
+              onChange={(e) => updateSettings({ dayStartHour: Number(e.target.value) })}
+              aria-label="Début de journée"
+              className="h-9 shrink-0 cursor-pointer rounded-lg border border-border bg-surface px-2.5 text-sm font-medium outline-none hover:border-border-strong focus-visible:ring-2 focus-visible:ring-accent/40"
+            >
+              {DAY_START_HOURS.map((hour) => (
+                <option key={hour} value={hour}>
+                  {dayStartLabel(hour)}
+                </option>
+              ))}
+            </select>
+          </Row>
+        </Section>
+
         <Section title="Intelligence">
           <Row
             title="Suggestions de charge"
@@ -71,7 +98,7 @@ export function SettingsPage() {
           </Row>
           <Row
             title="Récap du matin"
-            description="À la première ouverture de la journée (elle commence à 7h), affiche le bilan de la veille."
+            description="À la première ouverture de la journée, affiche le bilan de la veille."
           >
             <Switch
               checked={settings.dailyRecapEnabled}

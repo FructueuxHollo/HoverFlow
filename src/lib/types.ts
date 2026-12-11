@@ -51,6 +51,8 @@ export interface DailyStat {
 export interface Settings {
   suggestionsEnabled: boolean;
   dailyRecapEnabled: boolean;
+  /** Hour the day starts at (0–12 that morning, 18–23 the evening before). */
+  dayStartHour: number;
   /** When the account started being used: the 30-day observation period starts here. */
   createdAt: string;
   /** Local mode only; with an account the first name lives in the auth profile. */

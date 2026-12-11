@@ -14,20 +14,35 @@ export function fromISODate(value: ISODate): Date {
 }
 
 /**
- * Hour at which a new day begins. Between midnight and this hour you are still on the
- * previous day: its to-do stays open and nothing is carried over yet.
+ * Hour at which a new day begins, set in the settings to fit the user's rhythm.
+ * 0–12: the day starts that morning (a night owl at 4h stays on "yesterday" until 4h).
+ * 18–23: the day starts the evening before (an early bird at 21h is already on "tomorrow").
  */
-export const DAY_START_HOUR = 7;
+export const DEFAULT_DAY_START_HOUR = 0;
 
-/** The day `now` belongs to, given that days start at DAY_START_HOUR. */
-export function dayOf(now: Date, dayStartHour = DAY_START_HOUR): ISODate {
+/** Choices offered in the settings, from the evening before to noon. */
+export const DAY_START_HOURS = [20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
+
+/** Hours to subtract from the clock to get the current day (negative for an evening start). */
+function dayStartOffset(hour: number): number {
+  return hour >= 18 ? hour - 24 : hour;
+}
+
+/** The day `now` belongs to when days start at `dayStartHour`. */
+export function dayOf(now: Date, dayStartHour = DEFAULT_DAY_START_HOUR): ISODate {
   const shifted = new Date(now);
-  shifted.setHours(shifted.getHours() - dayStartHour);
+  shifted.setHours(shifted.getHours() - dayStartOffset(dayStartHour));
   return toISODate(shifted);
 }
 
-export function todayISO(): ISODate {
-  return dayOf(new Date());
+export function todayISO(dayStartHour = DEFAULT_DAY_START_HOUR): ISODate {
+  return dayOf(new Date(), dayStartHour);
+}
+
+/** "Minuit", "7h", "21h la veille". */
+export function dayStartLabel(hour: number): string {
+  if (hour === 0) return "Minuit";
+  return hour >= 18 ? `${hour}h la veille` : `${hour}h`;
 }
 
 export function addDaysISO(value: ISODate, days: number): ISODate {

@@ -5,7 +5,8 @@ Gestionnaire de tâches quotidiennes : tâches récurrentes, « chantier » des 
 ## Fonctionnalités
 
 - **To-do du jour automatique** : les tâches récurrentes du jour, les tâches du chantier planifiées ce jour-là, et les tâches non faites des jours précédents (report automatique).
-- **Journée de 7h à 7h** : une journée commence à 7h (`DAY_START_HOUR` dans `src/lib/dates.ts`). Jusqu'à 6h59, tu es encore sur la veille : sa to-do reste ouverte et rien n'est reporté.
+- **Début de journée réglable** (Paramètres → Rythme) : de 20h la veille pour les lève-tôt à midi pour les couche-tard (minuit par défaut). Avant cette heure, tu restes sur la veille : sa to-do reste ouverte et rien n'est reporté.
+- **Tâches sans catégorie en haut** : une nouvelle tâche sans catégorie s'affiche au-dessus des catégories, pour ne pas passer inaperçue ; tu peux ensuite la glisser ailleurs.
 - **Recherche** (`/` ou `Ctrl+K`) par titre, catégorie ou note ; menu repliable (`[`) et chantier masquable (`]`) ; détails sous les tâches activables dans les paramètres.
 - **Récurrences** : tous les N jours, certains jours de la semaine toutes les N semaines, le X du mois, le Nᵉ (ou dernier) jour de semaine du mois, ou un **schéma personnalisé** (cycle de N jours, par ex. « 2 jours, 1 de repos »). Date de début et de fin, pause.
 - **Chantier** : tâches sans date, avec une date préférentielle optionnelle. Elles arrivent seules dans la to-do à cette date ; on peut aussi les glisser dans la journée plus tôt.
@@ -46,7 +47,7 @@ Sans configuration, l'app tourne en **mode local** : pas de compte, données dan
 ## Activer les comptes (Supabase)
 
 1. Crée un projet sur [supabase.com](https://supabase.com) (l'offre gratuite suffit).
-2. Dans **SQL Editor**, exécute dans l'ordre les fichiers de `supabase/migrations/` (`…_init.sql` puis `…_grants.sql`).
+2. Dans **SQL Editor**, exécute dans l'ordre les fichiers de `supabase/migrations/` (`…_init.sql`, `…_grants.sql`, puis `…_day_start_and_uncategorized_on_top.sql`).
 3. Dans **Authentication → URL Configuration**, ajoute `http://localhost:3000/auth/callback` (et l'URL de production) aux Redirect URLs, et définis la Site URL.
 4. Copie `.env.example` en `.env.local` et renseigne l'URL du projet et la clé publishable (ou anon).
 5. Relance `npm run dev` : la page `/login` permet de créer un compte (mot de passe ou lien magique).

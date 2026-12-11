@@ -1,4 +1,4 @@
-import type { ISODate } from "../dates";
+import { DEFAULT_DAY_START_HOUR, type ISODate } from "../dates";
 import type { Category, Completion, DailyStat, Settings, Snapshot, Task } from "../types";
 
 /** One-off tasks finished more than this many days ago are not loaded. */
@@ -24,5 +24,10 @@ export interface DataAdapter {
 }
 
 export function defaultSettings(): Settings {
-  return { suggestionsEnabled: true, dailyRecapEnabled: true, createdAt: new Date().toISOString() };
+  return {
+    suggestionsEnabled: true,
+    dailyRecapEnabled: true,
+    dayStartHour: DEFAULT_DAY_START_HOUR,
+    createdAt: new Date().toISOString(),
+  };
 }
